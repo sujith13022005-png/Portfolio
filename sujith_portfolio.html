@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sujith T | MCA Student Portfolio</title>
+
+  <!-- External CSS: Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <!-- ==================== INTERNAL CSS ==================== -->
+  <style>
+    /* ---------- CSS VARIABLES ---------- */
+    :root {
+      --bg-primary:   #07090f;
+      --bg-secondary: #0e1117;
+      --bg-card:      #111827;
+      --bg-card2:     #161d2e;
+      --accent:       #00d4aa;
+      --accent2:      #3b82f6;
+      --accent3:      #f59e0b;
+      --text-primary: #e8eaf6;
+      --text-muted:   #6b7a99;
+      --border:       #1e2a3a;
+      --border-glow:  rgba(0, 212, 170, 0.35);
+      --font-mono:    'Space Mono', monospace;
+      --font-body:    'DM Sans', sans-serif;
+      --radius:       12px;
+      --transition:   0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ---------- RESET & BASE ---------- */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ========== NOISE OVERLAY ========== */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px;
+      pointer-events: none;
+    }
+
+    /* ========== GRID BACKGROUND ========== */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(0,212,170,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,170,.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* ========== SCROLLBAR ========== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 3px; }
+
+    /* ========== SECTION WRAPPERS ========== */
+    section { position: relative; z-index: 1; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .section-title {
+      font-family: var(--font-mono);
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      color: var(--text-primary);
+      margin-bottom: 2.5rem;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .section-title::before {
+      content: attr(data-num);
+      color: var(--accent);
+      font-size: 0.85em;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--border), transparent);
+    }
+
+    /* ==================== NAV ==================== */
+    header {
+      position: fixed; top: 0; width: 100%; z-index: 1000;
+      background: rgba(7, 9, 15, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    nav.container {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+    /* College logo SVG badge */
+    .logo-badge {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono);
+      font-weight: 700; font-size: 0.7rem;
+      color: var(--bg-primary);
+      letter-spacing: 0px;
+      text-align: center; line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .logo-text { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-primary); line-height: 1.3; }
+    .logo-text span { display: block; font-size: 0.65rem; color: var(--accent); letter-spacing: 0.04em; }
+    nav ul {
+      list-style: none;
+      display: flex; gap: 4px;
+    }
+    nav ul li a {
+      display: block;
+      padding: 6px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      letter-spacing: 0.02em;
+    }
+    /* HOVER EFFECT for nav */
+    nav ul li a:hover {
+      color: var(--accent);
+      border-color: var(--border-glow);
+      background: rgba(0, 212, 170, 0.06);
+    }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+    .nav-hamburger span { width: 22px; height: 2px; background: var(--text-primary); border-radius: 2px; transition: var(--transition); }
+
+    /* ==================== HERO / PROFILE ==================== */
+    #home {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 0 60px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0, 212, 170, 0.08);
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem; color: var(--accent);
+      letter-spacing: 0.05em;
+      margin-bottom: 20px;
+      animation: fadeSlideUp 0.6s ease both;
+    }
+    .hero-tag::before { content: '▶'; font-size: 0.55rem; }
+    .hero-name {
+      font-family: var(--font-mono);
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--text-primary);
+      animation: fadeSlideUp 0.6s 0.1s ease both;
+    }
+    .hero-name .accent { color: var(--accent); }
+    .hero-title {
+      font-size: 1.1rem; color: var(--text-muted);
+      margin: 12px 0 6px;
+      animation: fadeSlideUp 0.6s 0.2s ease both;
+    }
+    .hero-college {
+      font-size: 0.9rem; color: var(--accent2);
+      margin-bottom: 20px;
+      animation: fadeSlideUp 0.6s 0.25s ease both;
+    }
+    .hero-bio {
+      font-size: 0.97rem; color: var(--text-muted);
+      max-width: 540px; line-height: 1.75;
+      margin-bottom: 30px;
+      animation: fadeSlideUp 0.6s 0.3s ease both;
+    }
+    .hero-btns {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      animation: fadeSlideUp 0.6s 0.4s ease both;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 24px;
+      border-radius: 8px;
+      font-family: var(--font-mono); font-size: 0.82rem;
+      font-weight: 700; cursor: pointer;
+      text-decoration: none; border: none;
+      transition: var(--transition);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg-primary);
+    }
+    .btn-primary:hover {
+      background: #00f0c0;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,212,170,0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+    /* Welcome message dynamic */
+    #dynamic-welcome {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent3);
+      margin-bottom: 8px;
+      min-height: 1.2em;
+    }
+
+    /* Profile Card */
+    .profile-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      animation: fadeSlideUp 0.7s 0.2s ease both;
+    }
+    .profile-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+    }
+    .profile-avatar {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 2.4rem; font-weight: 700;
+      color: var(--bg-primary);
+      border: 3px solid var(--bg-card);
+      box-shadow: 0 0 30px rgba(0,212,170,0.3);
+      position: relative;
+    }
+    .avatar-ring {
+      position: absolute; inset: -6px;
+      border-radius: 50%;
+      border: 2px dashed rgba(0,212,170,0.4);
+      animation: spin 10s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .profile-card h3 { font-family: var(--font-mono); font-size: 1.1rem; color: var(--text-primary); }
+    .profile-card .card-role {
+      font-size: 0.82rem; color: var(--accent);
+      margin: 4px 0 14px;
+      font-family: var(--font-mono);
+    }
+    .profile-meta {
+      display: flex; flex-direction: column; gap: 8px;
+      text-align: left;
+      border-top: 1px solid var(--border);
+      padding-top: 14px; margin-top: 10px;
+    }
+    .meta-item {
+      display: flex; align-items: flex-start; gap: 8px;
+      font-size: 0.78rem; color: var(--text-muted);
+    }
+    .meta-item .mi { color: var(--accent); font-size: 0.85rem; flex-shrink: 0; }
+    /* Profile completion bar */
+    .completion-wrap { margin-top: 14px; }
+    .completion-label {
+      display: flex; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .completion-bar {
+      height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;
+    }
+    .completion-fill {
+      height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2));
+      border-radius: 3px;
+      transition: width 1.5s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ==================== ABOUT ME ==================== */
+    #about { padding: 80px 0; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .about-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px;
+    }
+    .about-card h4 {
+      font-family: var(--font-mono); font-size: 0.9rem; color: var(--accent);
+      margin-bottom: 14px; letter-spacing: 0.05em;
+    }
+    .about-card p { font-size: 0.93rem; color: var(--text-muted); line-height: 1.75; }
+    .about-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .about-list li {
+      font-size: 0.88rem; color: var(--text-muted);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .about-list li::before { content: '◈'; color: var(--accent); font-size: 0.7rem; }
+    .hobbies-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .htag {
+      padding: 4px 12px; border-radius: 20px;
+      background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.3);
+      font-size: 0.78rem; color: var(--accent2);
+      font-family: var(--font-mono);
+    }
+
+    /* ==================== SKILLS ==================== */
+    #skills { padding: 80px 0; }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .skill-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; transition: var(--transition); cursor: default;
+    }
+    .skill-card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0,212,170,0.1);
+    }
+    .skill-icon { font-size: 1.8rem; margin-bottom: 10px; }
+    .skill-name { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-primary); margin-bottom: 8px; }
+    .skill-bar { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .skill-fill {
+      height: 100%; border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+    }
+    .skill-level { font-size: 0.7rem; color: var(--text-muted); margin-top: 4px; font-family: var(--font-mono); }
+
+    /* ==================== PROJECTS TABLE ==================== */
+    #projects { padding: 80px 0; }
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    table {
+      width: 100%; border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    thead { background: var(--bg-card2); }
+    thead th {
+      padding: 16px 20px;
+      text-align: left;
+      font-family: var(--font-mono); font-size: 0.75rem;
+      color: var(--accent); letter-spacing: 0.08em;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    tbody tr { border-bottom: 1px solid var(--border); transition: var(--transition); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: rgba(0,212,170,0.04); }
+    tbody td { padding: 14px 20px; color: var(--text-muted); vertical-align: middle; }
+    tbody td:first-child { color: var(--text-primary); font-weight: 600; }
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 12px;
+      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .badge-green  { background: rgba(0,212,170,0.1); color: var(--accent); border: 1px solid rgba(0,212,170,0.3); }
+    .badge-blue   { background: rgba(59,130,246,0.1); color: var(--accent2); border: 1px solid rgba(59,130,246,0.3); }
+    .badge-yellow { background: rgba(245,158,11,0.1); color: var(--accent3); border: 1px solid rgba(245,158,11,0.3); }
+    .proj-link {
+      color: var(--accent2); text-decoration: none; font-family: var(--font-mono); font-size: 0.78rem;
+      transition: var(--transition);
+    }
+    .proj-link:hover { color: var(--accent); text-decoration: underline; }
+
+    /* ==================== CONTACT FORM ==================== */
+    #contact { padding: 80px 0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 50px; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 16px; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 18px; transition: var(--transition);
+    }
+    .contact-item:hover { border-color: var(--border-glow); }
+    .ci-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+    .ci-label { font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent); letter-spacing: 0.05em; margin-bottom: 2px; }
+    .ci-value { font-size: 0.88rem; color: var(--text-muted); }
+    .ci-value a { color: var(--accent2); text-decoration: none; }
+    .ci-value a:hover { text-decoration: underline; }
+
+    /* Form styles */
+    .contact-form-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 32px;
+    }
+    .contact-form-card h3 { font-family: var(--font-mono); font-size: 1rem; color: var(--text-primary); margin-bottom: 22px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-group label {
+      font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.05em;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 14px;
+      color: var(--text-primary);
+      font-family: var(--font-body); font-size: 0.9rem;
+      outline: none; transition: var(--transition);
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0,212,170,0.12);
+    }
+    .form-group input.error,
+    .form-group textarea.error { border-color: #ef4444; }
+    .form-group textarea { min-height: 110px; resize: vertical; }
+    .error-msg { font-size: 0.72rem; color: #ef4444; font-family: var(--font-mono); min-height: 14px; }
+    .success-msg { font-size: 0.72rem; color: var(--accent); font-family: var(--font-mono); min-height: 14px; }
+    .form-group select option { background: var(--bg-card); }
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: var(--bg-primary);
+      border: none; border-radius: 8px;
+      font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700;
+      cursor: pointer; transition: var(--transition);
+      margin-top: 8px;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,212,170,0.3);
+    }
+    .btn-submit:active { transform: scale(0.98); }
+    #form-status { margin-top: 12px; font-family: var(--font-mono); font-size: 0.8rem; text-align: center; min-height: 20px; }
+
+    /* ==================== FOOTER ==================== */
+    footer {
+      position: relative; z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+      text-align: center;
+    }
+    footer p { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted); }
+    footer span { color: var(--accent); }
+
+    /* ==================== TOAST ==================== */
+    #toast-container { position: fixed; top: 80px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 10px; }
+    .toast {
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-family: var(--font-mono); font-size: 0.78rem;
+      border: 1px solid;
+      max-width: 320px;
+      animation: toastIn 0.3s ease, toastOut 0.3s ease 2.7s both;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .toast-success { background: rgba(0,212,170,0.1); border-color: var(--accent); color: var(--accent); }
+    .toast-error   { background: rgba(239,68,68,0.1); border-color: #ef4444; color: #ef4444; }
+    .toast-info    { background: rgba(59,130,246,0.1); border-color: var(--accent2); color: var(--accent2); }
+    @keyframes toastIn  { from { opacity:0; transform: translateX(30px); } to { opacity:1; transform: translateX(0); } }
+    @keyframes toastOut { from { opacity:1; } to { opacity:0; transform: translateX(30px); } }
+
+    /* ==================== ANIMATIONS ==================== */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ==================== RESPONSIVE ==================== */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .profile-card { max-width: 340px; margin: 0 auto; }
+      .about-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      nav ul { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--bg-secondary); border-bottom: 1px solid var(--border); padding: 12px; }
+      nav ul.open { display: flex; }
+      .nav-hamburger { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== TOAST CONTAINER ===== -->
+<div id="toast-container"></div>
+
+<!-- ==================== NAVIGATION ==================== -->
+<header>
+  <nav class="container">
+    <a href="#home" class="nav-logo">
+      <!-- College Logo Badge -->
+      <div class="logo-badge">KSR<br>CT</div>
+      <div class="logo-text">
+        K.S. Rangasamy College
+        <span>of Technology</span>
+      </div>
+    </a>
+    <ul id="nav-menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- ==================== HERO / PROFILE SECTION ==================== -->
+<section id="home">
+  <div class="container">
+    <div class="hero-grid">
+      <!-- Left: Text -->
+      <div>
+        <div id="dynamic-welcome"></div>
+        <div class="hero-tag">MCA Student · Full Stack Developer</div>
+        <h1 class="hero-name">
+          Hi, I'm<br><span class="accent">Sujith T</span>
+        </h1>
+        <p class="hero-title">Master of Computer Applications</p>
+        <p class="hero-college">📍 K.S. Rangasamy College of Technology, Tiruchengode · Anna University</p>
+        <p class="hero-bio">
+          Passionate web developer building responsive and user-friendly applications that solve real-world problems. 
+          Continuously improving through projects and practical learning with a goal to become a successful Full Stack Developer.
+        </p>
+        <div class="hero-btns">
+          <button class="btn btn-primary" onclick="scrollToContact()">✉ Get In Touch</button>
+          <a href="#projects" class="btn btn-outline">⬡ View Projects</a>
+        </div>
+      </div>
+      <!-- Right: Profile Card -->
+      <div class="profile-card">
+        <div class="profile-avatar">
+          ST
+          <div class="avatar-ring"></div>
+        </div>
+        <h3>Sujith T</h3>
+        <div class="card-role">// Full Stack Developer in Progress</div>
+        <div class="profile-meta">
+          <div class="meta-item"><span class="mi">🎓</span><span>MCA, K.S. Rangasamy College of Technology</span></div>
+          <div class="meta-item"><span class="mi">📍</span><span>Tiruchengode, Tamil Nadu, India</span></div>
+          <div class="meta-item"><span class="mi">🌐</span><span>Affiliated with Anna University</span></div>
+          <div class="meta-item"><span class="mi">💡</span><span>Interests: Web Dev, UI Design, Gaming</span></div>
+          <div class="meta-item"><span class="mi">🚀</span><span>Goal: Full Stack Developer</span></div>
+        </div>
+        <!-- Profile completion from TypeScript module -->
+        <div class="completion-wrap">
+          <div class="completion-label">
+            <span>PROFILE COMPLETION</span>
+            <span id="completion-pct">0%</span>
+          </div>
+          <div class="completion-bar">
+            <div class="completion-fill" id="completion-fill" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ABOUT ME ==================== -->
+<section id="about">
+  <div class="container">
+    <h2 class="section-title" data-num="01">About Me</h2>
+    <div class="about-grid reveal">
+      <div class="about-card">
+        <h4>// WHO AM I</h4>
+        <p>
+          I am Sujith T, a self-motivated and enthusiastic MCA student at K.S. Rangasamy College of Technology, Tiruchengode, affiliated with Anna University.
+          I am passionate about web development and modern technologies, always eager to learn and grow.
+        </p>
+        <br>
+        <p>
+          I enjoy building responsive and user-friendly web applications that solve real-world problems. My journey in tech is driven by curiosity and a relentless desire to turn ideas into impactful digital experiences.
+        </p>
+      </div>
+      <div class="about-card">
+        <h4>// EDUCATION</h4>
+        <ul class="about-list">
+          <li>Master of Computer Applications (MCA) — K.S. Rangasamy College of Technology, Tiruchengode</li>
+          <li>Affiliated with Anna University, Chennai</li>
+          <li>Specialization: Full Stack Web Development</li>
+          <li>Strong foundation in Data Structures, Algorithms & OOP</li>
+        </ul>
+      </div>
+      <div class="about-card">
+        <h4>// SOFT SKILLS</h4>
+        <ul class="about-list">
+          <li>Self-motivated & independent learner</li>
+          <li>Strong communication skills</li>
+          <li>Team player with collaborative mindset</li>
+          <li>Adaptive to new technologies and trends</li>
+          <li>Problem solver & critical thinker</li>
+          <li>Continuous learner with growth mindset</li>
+        </ul>
+      </div>
+      <div class="about-card">
+        <h4>// INTERESTS & HOBBIES</h4>
+        <ul class="about-list" style="margin-bottom:12px;">
+          <li>Web Development & Full Stack Engineering</li>
+          <li>UI / UX Design & Prototyping</li>
+          <li>Exploring modern JavaScript frameworks</li>
+          <li>Gaming & interactive media</li>
+        </ul>
+        <div class="hobbies-tags">
+          <span class="htag">React JS</span>
+          <span class="htag">TypeScript</span>
+          <span class="htag">UI Design</span>
+          <span class="htag">Gaming</span>
+          <span class="htag">Open Source</span>
+          <span class="htag">Tech Blogs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SKILLS SECTION ==================== -->
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title" data-num="02">Technical Skills</h2>
+    <div class="skills-grid" id="skills-grid">
+      <!-- Dynamically rendered by JavaScript/TypeScript module -->
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PROJECTS TABLE ==================== -->
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title" data-num="03">Projects</h2>
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Project Name</th>
+            <th>Description</th>
+            <th>Technologies</th>
+            <th>Status</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody id="projects-tbody">
+          <!-- Rendered by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT SECTION ==================== -->
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title" data-num="04">Contact Me</h2>
+    <div class="contact-grid">
+      <!-- Info -->
+      <div class="contact-info reveal">
+        <div class="contact-item">
+          <div class="ci-icon">✉</div>
+          <div>
+            <div class="ci-label">EMAIL</div>
+            <div class="ci-value"><a href="mailto:sujith.t@student.ksrct.ac.in">sujith.t@student.ksrct.ac.in</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📞</div>
+          <div>
+            <div class="ci-label">PHONE</div>
+            <div class="ci-value">+91 XXXXX XXXXX</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">🏫</div>
+          <div>
+            <div class="ci-label">COLLEGE</div>
+            <div class="ci-value">K.S. Rangasamy College of Technology, Tiruchengode</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">💼</div>
+          <div>
+            <div class="ci-label">LINKEDIN</div>
+            <div class="ci-value"><a href="https://linkedin.com" target="_blank">linkedin.com/in/sujith-t</a></div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">🐙</div>
+          <div>
+            <div class="ci-label">GITHUB</div>
+            <div class="ci-value"><a href="https://github.com" target="_blank">github.com/sujith-t</a></div>
+          </div>
+        </div>
+      </div>
+      <!-- Form -->
+      <div class="contact-form-card reveal">
+        <h3>// Send a Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inp-name">NAME *</label>
+            <input type="text" id="inp-name" placeholder="Your full name" />
+            <span class="error-msg" id="err-name"></span>
+          </div>
+          <div class="form-group">
+            <label for="inp-email">EMAIL *</label>
+            <input type="email" id="inp-email" placeholder="you@email.com" />
+            <span class="error-msg" id="err-email"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inp-phone">PHONE *</label>
+            <input type="tel" id="inp-phone" placeholder="+91 XXXXX XXXXX" />
+            <span class="error-msg" id="err-phone"></span>
+          </div>
+          <div class="form-group">
+            <label for="inp-subject">SUBJECT</label>
+            <select id="inp-subject">
+              <option value="">Select subject</option>
+              <option value="internship">Internship Opportunity</option>
+              <option value="project">Project Collaboration</option>
+              <option value="freelance">Freelance Work</option>
+              <option value="general">General Inquiry</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="inp-message">MESSAGE *</label>
+          <textarea id="inp-message" placeholder="Write your message here..."></textarea>
+          <span class="error-msg" id="err-message"></span>
+        </div>
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="inp-agree" style="width:auto;margin-right:6px;accent-color:var(--accent)"/>
+            I agree to be contacted by Sujith T
+          </label>
+          <span class="error-msg" id="err-agree"></span>
+        </div>
+        <button class="btn-submit" onclick="handleFormSubmit()">⚡ Send Message</button>
+        <div id="form-status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="container">
+    <p>© 2024 <span>Sujith T</span> · MCA Student · K.S. Rangasamy College of Technology · Crafted with <span>♥</span> using HTML, CSS, JavaScript & TypeScript</p>
+  </div>
+</footer>
+
+
+<!-- ==================== JAVASCRIPT (Part A) ==================== -->
+<script>
+  // ======================================================
+  // PART A: JAVASCRIPT
+  // Functions, Arrays, Objects, Control Statements
+  // ======================================================
+
+  // --- ARRAYS ---
+  const navItems = ['Home', 'About', 'Skills', 'Projects', 'Contact'];
+
+  const hobbies = ['Web Development', 'UI Designing', 'Gaming', 'Exploring new technologies', 'Problem Solving'];
+
+  // --- OBJECT: Student Info ---
+  const student = {
+    name:    'Sujith T',
+    degree:  'Master of Computer Applications (MCA)',
+    college: 'K.S. Rangasamy College of Technology',
+    affiliation: 'Anna University',
+    location: 'Tiruchengode, Tamil Nadu',
+    email:   'sujith.t@student.ksrct.ac.in',
+    role:    'Full Stack Developer (Aspiring)',
+    year:    2024,
+    skills:  ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React JS', 'Full Stack Dev'],
+    interests: ['Web Development', 'UI Design', 'Gaming'],
+    isAvailable: true
+  };
+
+  // --- PROJECTS ARRAY of OBJECTS ---
+  const projects = [
+    {
+      id: 1,
+      name: 'Student Portfolio Website',
+      desc: 'Responsive personal portfolio with HTML, CSS, JS & TypeScript',
+      tech: 'HTML · CSS · JavaScript · TypeScript',
+      status: 'completed',
+      link: '#'
+    },
+    {
+      id: 2,
+      name: 'Task Manager App',
+      desc: 'A CRUD-based task management application with local storage',
+      tech: 'React JS · TypeScript · CSS',
+      status: 'completed',
+      link: '#'
+    },
+    {
+      id: 3,
+      name: 'E-Commerce UI Clone',
+      desc: 'Pixel-perfect UI clone of a popular e-commerce platform',
+      tech: 'HTML · CSS · JavaScript',
+      status: 'in-progress',
+      link: '#'
+    },
+    {
+      id: 4,
+      name: 'Weather Dashboard',
+      desc: 'Real-time weather app using public API and dynamic rendering',
+      tech: 'JavaScript · REST API · CSS',
+      status: 'completed',
+      link: '#'
+    },
+    {
+      id: 5,
+      name: 'Full Stack Blog Platform',
+      desc: 'Blog app with authentication, CRUD posts and comment system',
+      tech: 'React JS · Node.js · MongoDB',
+      status: 'planning',
+      link: '#'
+    }
+  ];
+
+  // --- FUNCTION: Render Projects Table ---
+  function renderProjectsTable(projectArr) {
+    const tbody = document.getElementById('projects-tbody');
+    let html = '';
+    for (let i = 0; i < projectArr.length; i++) {
+      const p = projectArr[i];
+      let badgeClass = 'badge-yellow';
+      let badgeLabel = p.status.toUpperCase();
+      if (p.status === 'completed')   { badgeClass = 'badge-green';  }
+      if (p.status === 'in-progress') { badgeClass = 'badge-blue';   }
+      if (p.status === 'planning')    { badgeClass = 'badge-yellow'; }
+
+      html += `
+        <tr>
+          <td><span style="font-family:var(--font-mono);color:var(--accent);font-size:0.75rem;">${String(p.id).padStart(2,'0')}</span></td>
+          <td>${p.name}</td>
+          <td>${p.desc}</td>
+          <td><span style="font-family:var(--font-mono);font-size:0.75rem;">${p.tech}</span></td>
+          <td><span class="badge ${badgeClass}">${badgeLabel}</span></td>
+          <td><a class="proj-link" href="${p.link}" target="_blank">View →</a></td>
+        </tr>`;
+    }
+    tbody.innerHTML = html;
+  }
+
+  // --- FUNCTION: Dynamic Welcome Message with Control Statements ---
+  function setDynamicWelcome() {
+    const hour = new Date().getHours();
+    let greeting = '';
+    if (hour >= 5 && hour < 12) {
+      greeting = '☀️  Good Morning! Welcome to my portfolio.';
+    } else if (hour >= 12 && hour < 17) {
+      greeting = '🌤  Good Afternoon! Welcome to my portfolio.';
+    } else if (hour >= 17 && hour < 21) {
+      greeting = '🌆  Good Evening! Welcome to my portfolio.';
+    } else {
+      greeting = '🌙  Good Night! Thanks for visiting.';
+    }
+    const el = document.getElementById('dynamic-welcome');
+    if (el) el.textContent = greeting;
+  }
+
+  // --- FUNCTION: Toast Alert ---
+  function showToast(message, type = 'info') {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    toast.classList.add('toast', `toast-${type}`);
+    const icons = { success: '✔', error: '✖', info: 'ℹ' };
+    toast.innerHTML = `<span>${icons[type] || 'ℹ'}</span><span>${message}</span>`;
+    container.appendChild(toast);
+    setTimeout(() => toast.remove(), 3200);
+  }
+
+  // --- FUNCTION: Form Validation ---
+  function validateName(val) {
+    if (!val.trim()) return 'Name is required.';
+    if (val.trim().length < 3) return 'Name must be at least 3 characters.';
+    if (!/^[a-zA-Z\s]+$/.test(val.trim())) return 'Name should contain only letters.';
+    return '';
+  }
+  function validateEmail(val) {
+    if (!val.trim()) return 'Email is required.';
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(val.trim())) return 'Please enter a valid email address.';
+    return '';
+  }
+  function validatePhone(val) {
+    if (!val.trim()) return 'Phone number is required.';
+    const phoneRegex = /^[+]?[\d\s\-()]{7,15}$/;
+    if (!phoneRegex.test(val.trim())) return 'Please enter a valid phone number.';
+    return '';
+  }
+  function validateMessage(val) {
+    if (!val.trim()) return 'Message is required.';
+    if (val.trim().length < 10) return 'Message must be at least 10 characters.';
+    return '';
+  }
+
+  // --- FUNCTION: Set Error Helper ---
+  function setError(fieldId, errId, errorMsg) {
+    const field = document.getElementById(fieldId);
+    const errEl = document.getElementById(errId);
+    if (!field || !errEl) return false;
+    if (errorMsg) {
+      field.classList.add('error');
+      errEl.textContent = errorMsg;
+      return false;
+    } else {
+      field.classList.remove('error');
+      errEl.textContent = '';
+      return true;
+    }
+  }
+
+  // --- REAL-TIME VALIDATION (button click event + live listeners) ---
+  function addLiveValidation() {
+    const fields = [
+      { inp: 'inp-name',    err: 'err-name',    fn: validateName },
+      { inp: 'inp-email',   err: 'err-email',   fn: validateEmail },
+      { inp: 'inp-phone',   err: 'err-phone',   fn: validatePhone },
+      { inp: 'inp-message', err: 'err-message', fn: validateMessage },
+    ];
+    fields.forEach(f => {
+      const el = document.getElementById(f.inp);
+      if (el) {
+        el.addEventListener('blur', () => setError(f.inp, f.err, f.fn(el.value)));
+        el.addEventListener('input', () => {
+          if (el.classList.contains('error')) setError(f.inp, f.err, f.fn(el.value));
+        });
+      }
+    });
+  }
+
+  // --- BUTTON CLICK EVENT: Form Submit ---
+  function handleFormSubmit() {
+    const name    = document.getElementById('inp-name').value;
+    const email   = document.getElementById('inp-email').value;
+    const phone   = document.getElementById('inp-phone').value;
+    const message = document.getElementById('inp-message').value;
+    const agree   = document.getElementById('inp-agree').checked;
+
+    const n = setError('inp-name',    'err-name',    validateName(name));
+    const e = setError('inp-email',   'err-email',   validateEmail(email));
+    const p = setError('inp-phone',   'err-phone',   validatePhone(phone));
+    const m = setError('inp-message', 'err-message', validateMessage(message));
+
+    let agreeOk = true;
+    if (!agree) {
+      document.getElementById('err-agree').textContent = 'Please agree to be contacted.';
+      agreeOk = false;
+    } else {
+      document.getElementById('err-agree').textContent = '';
+    }
+
+    // Control statement: only proceed if all valid
+    if (n && e && p && m && agreeOk) {
+      const status = document.getElementById('form-status');
+      status.style.color = 'var(--accent)';
+      status.textContent = '✔ Message sent successfully! I will get back to you soon.';
+      showToast('Message sent successfully!', 'success');
+      // Reset form
+      ['inp-name','inp-email','inp-phone','inp-message'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('inp-agree').checked = false;
+      document.getElementById('inp-subject').selectedIndex = 0;
+      setTimeout(() => { status.textContent = ''; }, 5000);
+    } else {
+      showToast('Please fix the errors in the form.', 'error');
+    }
+  }
+
+  // --- BUTTON CLICK EVENT: Scroll to Contact ---
+  function scrollToContact() {
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => showToast('Feel free to reach out, Sujith will respond soon!', 'info'), 600);
+  }
+
+  // --- Hamburger Menu Toggle ---
+  function toggleMenu() {
+    document.getElementById('nav-menu').classList.toggle('open');
+  }
+
+  // ======================================================
+  // INTERSECTION OBSERVER for scroll reveal
+  // ======================================================
+  function initReveal() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  }
+
+  // --- Close nav on link click ---
+  document.querySelectorAll('#nav-menu a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.getElementById('nav-menu').classList.remove('open');
+    });
+  });
+
+  // --- Initialize all JS on DOM ready ---
+  document.addEventListener('DOMContentLoaded', () => {
+    setDynamicWelcome();
+    renderProjectsTable(projects);
+    addLiveValidation();
+    initReveal();
+
+    // Page visit alert (using showToast instead of browser alert for UX)
+    showToast(`Welcome to Sujith's Portfolio! 👋`, 'info');
+  });
+</script>
+
+
+<!-- ==================== TYPESCRIPT MODULE (Part B – compiled to JS) ==================== -->
+<script>
+  /**
+   * ================================================================
+   * PART B: TYPESCRIPT LOGIC — Compiled to JavaScript
+   * Original TypeScript source shown in comments above each section
+   * ================================================================
+   *
+   * TYPESCRIPT SOURCE:
+   * -----------------------------------------------------------------
+   * // Data types, Object types, Union types, Tuples
+   *
+   * type SkillLevel = "Beginner" | "Intermediate" | "Advanced";  // Union type
+   *
+   * interface Skill {
+   *   name: string;
+   *   icon: string;
+   *   level: SkillLevel;
+   *   percent: number;
+   *   category: "frontend" | "language" | "tool";  // Union type
+   * }
+   *
+   * // Tuple type
+   * type ProfileField = [string, boolean]; // [fieldName, isCompleted]
+   *
+   * // Object type
+   * interface StudentProfile {
+   *   name: string;
+   *   degree: string;
+   *   college: string;
+   *   skills: Skill[];
+   *   completionFields: ProfileField[];
+   *   year: number;
+   *   isAvailable: boolean;
+   * }
+   *
+   * // Array of student skills
+   * const studentSkills: Skill[] = [ ... ];
+   *
+   * // Student object creation
+   * const studentProfile: StudentProfile = { ... };
+   *
+   * // Function to calculate profile completion percentage
+   * function calculateProfileCompletion(fields: ProfileField[]): number {
+   *   const completed: number = fields.filter(([, done]) => done).length;
+   *   return Math.round((completed / fields.length) * 100);
+   * }
+   *
+   * function renderSkills(skills: Skill[]): void { ... }
+   * -----------------------------------------------------------------
+   */
+
+  // ---- COMPILED TYPESCRIPT ----
+
+  // Array of student skill objects (typed)
+  var studentSkills = [
+    { name: 'HTML5',       icon: '🌐', level: 'Advanced',     percent: 90, category: 'frontend'  },
+    { name: 'CSS3',        icon: '🎨', level: 'Advanced',     percent: 85, category: 'frontend'  },
+    { name: 'JavaScript',  icon: '⚡', level: 'Intermediate', percent: 78, category: 'language'  },
+    { name: 'TypeScript',  icon: '🔷', level: 'Intermediate', percent: 70, category: 'language'  },
+    { name: 'React JS',    icon: '⚛',  level: 'Intermediate', percent: 72, category: 'frontend'  },
+    { name: 'Full Stack',  icon: '🛠',  level: 'Beginner',    percent: 55, category: 'tool'      },
+    { name: 'Git & GitHub',icon: '🐙', level: 'Intermediate', percent: 75, category: 'tool'      },
+    { name: 'UI Design',   icon: '✏',  level: 'Intermediate', percent: 68, category: 'tool'      },
+  ];
+
+  // Tuple: [fieldName, isCompleted]
+  var completionFields = [
+    ['name',      true ],
+    ['education', true ],
+    ['skills',    true ],
+    ['projects',  true ],
+    ['contact',   true ],
+    ['bio',       true ],
+    ['photo',     false],  // No actual photo, using initials
+    ['resume',    false],
+  ];
+
+  // Student object creation (typed)
+  var studentProfile = {
+    name:    'Sujith T',
+    degree:  'Master of Computer Applications (MCA)',
+    college: 'K.S. Rangasamy College of Technology',
+    skills:  studentSkills,
+    completionFields: completionFields,
+    year:    2024,
+    isAvailable: true
+  };
+
+  // Function: Calculate profile completion percentage
+  function calculateProfileCompletion(fields) {
+    var completed = fields.filter(function(field) { return field[1]; }).length;
+    return Math.round((completed / fields.length) * 100);
+  }
+
+  // Function: Render skills section
+  function renderSkills(skills) {
+    var grid = document.getElementById('skills-grid');
+    if (!grid) return;
+    var html = '';
+    for (var i = 0; i < skills.length; i++) {
+      var s = skills[i];
+      var levelColor = s.level === 'Advanced' ? 'var(--accent)' : s.level === 'Intermediate' ? 'var(--accent2)' : 'var(--accent3)';
+      html += '<div class="skill-card reveal">' +
+        '<div class="skill-icon">' + s.icon + '</div>' +
+        '<div class="skill-name">' + s.name + '</div>' +
+        '<div class="skill-bar"><div class="skill-fill" data-width="' + s.percent + '" style="width:0%"></div></div>' +
+        '<div class="skill-level" style="color:' + levelColor + '">' + s.level + ' · ' + s.percent + '%</div>' +
+        '</div>';
+    }
+    grid.innerHTML = html;
+
+    // Animate skill bars after insertion
+    setTimeout(function() {
+      document.querySelectorAll('.skill-fill').forEach(function(el) {
+        el.style.width = el.dataset.width + '%';
+      });
+      // Re-trigger reveal for new elements
+      document.querySelectorAll('.skill-card.reveal').forEach(function(el) {
+        var obs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) { entry.target.classList.add('visible'); obs.unobserve(entry.target); }
+          });
+        }, { threshold: 0.1 });
+        obs.observe(el);
+      });
+    }, 200);
+  }
+
+  // Function: Display profile completion in the card
+  function displayProfileCompletion(fields) {
+    var pct = calculateProfileCompletion(fields);
+    var pctEl   = document.getElementById('completion-pct');
+    var fillEl  = document.getElementById('completion-fill');
+    if (pctEl && fillEl) {
+      // Animate count-up
+      var current = 0;
+      var interval = setInterval(function() {
+        current += 2;
+        if (current >= pct) { current = pct; clearInterval(interval); }
+        pctEl.textContent = current + '%';
+      }, 25);
+      setTimeout(function() { fillEl.style.width = pct + '%'; }, 100);
+    }
+  }
+
+  // Log student profile object to console (demonstrating TypeScript object usage)
+  console.log('=== STUDENT PROFILE (TypeScript Object) ===');
+  console.log('Name:', studentProfile.name);
+  console.log('Degree:', studentProfile.degree);
+  console.log('College:', studentProfile.college);
+  console.log('Year:', studentProfile.year);
+  console.log('Available:', studentProfile.isAvailable);
+
+  // Log skills array (demonstrating TypeScript Array usage)
+  console.log('\n=== SKILLS ARRAY (TypeScript) ===');
+  studentProfile.skills.forEach(function(skill, idx) {
+    console.log((idx+1) + '. ' + skill.name + ' [' + skill.level + '] — ' + skill.percent + '%');
+  });
+
+  // Log completion tuples
+  console.log('\n=== COMPLETION TUPLES [field, done] ===');
+  completionFields.forEach(function(tuple) {
+    console.log(tuple[0] + ': ' + (tuple[1] ? '✔ Complete' : '✗ Incomplete'));
+  });
+
+  // Calculate and log completion
+  var profilePct = calculateProfileCompletion(completionFields);
+  console.log('\n=== PROFILE COMPLETION: ' + profilePct + '% ===');
+
+  // Initialize TypeScript module on DOM ready
+  document.addEventListener('DOMContentLoaded', function() {
+    renderSkills(studentSkills);
+    displayProfileCompletion(completionFields);
+  });
+</script>
+
+<!-- INLINE CSS example: accent style for demonstration -->
+<style>
+  /* Additional inline-style demo for specific text emphasis */
+  .proj-link { font-style: italic; }
+</style>
+
+</body>
+</html>
